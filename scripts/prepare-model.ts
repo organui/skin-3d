@@ -1,6 +1,6 @@
 import { mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { Document, NodeIO } from '@gltf-transform/core'
+import { Document } from '@gltf-transform/core'
 import {
   BufferGeometry,
   CatmullRomCurve3,
@@ -14,6 +14,7 @@ import {
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { structures } from '../src/anatomy'
+import { compress, modelIO } from './compress-model'
 
 // An original, schematic block of skin generated from code. Nothing here is
 // measured or traced from a scan: proportions are chosen for legibility (the
@@ -467,7 +468,7 @@ const built = structures.map((structure) => {
   geometry.dispose()
   return { id: structure.id, vertices: positions.length / 3, triangles: indices.length / 3 }
 })
-const runtime = await new NodeIO().writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/skin.glb', runtime)
 const manifest = {
   model: 'OrganUI Skin schematic block',
