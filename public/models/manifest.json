@@ -26,8 +26,8 @@
   },
   "runtime": {
     "file": "skin.glb",
-    "bytes": 3537896,
-    "sha256": "afb278e9e9547ac3968c083e4904ae9595188e241d88aa80dc9f8257b0b4ccf2"
+    "bytes": 501392,
+    "sha256": "35ca6a75e0704721dddb97d46d493d87216d9d312548d468e47ff4172cd087a5"
   },
   "structures": [
     {
